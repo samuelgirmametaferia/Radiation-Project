@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RadLab 3D — Web Prototype</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="ui">
+    <div class="controls">
+      <label for="radType">Radiation:</label>
+      <select id="radType">
+        <option value="alpha">Alpha (α)</option>
+        <option value="beta">Beta (β)</option>
+        <option value="gamma">Gamma (γ)</option>
+      </select>
+
+      <label for="energy">Energy:</label>
+      <input id="energy" type="range" min="1" max="10" value="5">
+      <span id="energyVal">5</span>
+
+      <label for="intensity">Intensity:</label>
+      <input id="intensity" type="range" min="1" max="50" value="10">
+      <span id="intensityVal">10</span>
+
+      <button id="startBtn">Start</button>
+      <button id="stopBtn">Stop</button>
+    </div>
+
+    <div class="hud">
+      <div>Geiger Counts: <span id="counts">0</span></div>
+      <div>Dose (µSv): <span id="dose">0.00</span></div>
+    </div>
+  </div>
+
+  <div id="canvas-container"></div>
+
+  <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.152.2/examples/js/controls/OrbitControls.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
